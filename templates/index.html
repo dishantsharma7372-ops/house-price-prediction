@@ -1,0 +1,71 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium House Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+<div class="container">
+    <div class="card">
+        <h1>🏠 House Price Predictor</h1>
+        <p class="subtitle">AI-powered smart property valuation</p>
+
+        <form action="/predict" method="post">
+
+            <label>Select Location</label>
+            <select name="location" required>
+                {% for loc in locations %}
+                    <option value="{{ loc }}">{{ loc }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Total Area (sqft)</label>
+            <input type="number" name="sqft" placeholder="Enter total square feet" required>
+
+            <label>Bathrooms</label>
+            <input type="number" name="bath" placeholder="Bathrooms" required>
+
+            <label>BHK</label>
+            <input type="number" name="bhk" placeholder="Bedrooms" required>
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="house-cards">
+        <div class="house-card">
+            <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" alt="House">
+            <h3>Modern Villa</h3>
+        </div>
+
+        <div class="house-card">
+            <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt="House">
+            <h3>Luxury Apartment</h3>
+        </div>
+
+        <div class="house-card">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750" alt="House">
+            <h3>Family Home</h3>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+}
+</script>
+
+</body>
+</html>
